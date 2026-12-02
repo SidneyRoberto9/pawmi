@@ -43,9 +43,8 @@ Doop `VMfOKaN7Bp`). Nenhuma cor nova fora dessa lista. Regra 60-30-10:
 - Superfície: popover da barra do GNOME (~400px de largura, como o do sid-mixer). Sem janela.
 - Ícone do periférico tem que bater com o tipo real. Tipos do UPower a cobrir: mouse, teclado,
   headset (fone com microfone), fone de ouvido, caixinha de som, controle de jogo, celular,
-  tablet, caneta, touchpad, outro. Hoje `devices.js` junta `SPEAKERS` com `headphones` — o
-  desenho os separa, e o código terá de acompanhar.
-- Conexão: receptor 2.4 GHz (hidraw Rapoo/AULA), Bluetooth (UPower, caminho bluez), USB/cabo.
+  tablet, caneta, touchpad, outro (`src/core/upower.ts`, a partir de `kind_to_string` do UPower).
+- Conexão: receptor 2.4 GHz (hidraw Rapoo/AULA e `hidpp_battery` da Logitech), Bluetooth (UPower, caminho bluez ou MAC no NativePath), USB/cabo.
 - Conteúdo dinâmico: 0, 1 e ~8 dispositivos; nomes longos (ex.: "Soundcore Life Q45 Wireless").
 - Estados por linha: normal, baixo (≤ 20%), crítico (≤ 10%), carregando, carga completa, no cabo
   sem % (AULA no cabo), porcentagem desconhecida (Rapoo `7F` carregando), último valor conhecido
@@ -65,8 +64,10 @@ Doop `VMfOKaN7Bp`). Nenhuma cor nova fora dessa lista. Regra 60-30-10:
 - 2026-12-01 — Ícone do painel: bateria Lucide; crítico usa battery-warning, baixo battery-low, carregando battery-charging, normal battery-medium. Prioridade crítico › baixo › carregando › normal.
 - 2026-12-01 — Popover rola acima de 7 linhas e corta a 8ª pela metade como pista; título e rodapé fixos. Rodapé só com resumo ("5 periféricos · 1 carregando · 2 baixos"), sem ação.
 - 2026-12-01 — Ordem: mouse, teclado, headset, fone, caixinha, controle, celular, tablet, caneta, touchpad, outro.
+- 2026-12-01 — Código reorganizado como o sid-mixer: TypeScript, Biome, `src/core` puro testado no node e `src/extension` em GJS; o deploy manda `build-<epoch>/extension` e `build-<epoch>/core` lado a lado.
+- 2026-12-01 — Leitura repetida do Rapoo/AULA só atualiza o horário (`seenAt`) sem redesenhar; o popover pula a reconstrução quando as linhas não mudaram (auditoria em `docs/2026-12-01-resource-audit.md`).
 
 ## Perguntas abertas
 - Rodapé do popover: só resumo (suposto). Uma ação como "Configurações Bluetooth" entra se for pedida.
 - Dois teclados AULA em receptores diferentes aparecem iguais ("AULA"); o receptor não diz o modelo. Nome por receptor configurável, ou sufixo?
-- Para o código seguir o desenho: `devices.js` separar SPEAKERS/HEADSET/HEADPHONES e somar PHONE, TABLET, PEN, TOUCHPAD; detectar a conexão (hidraw = 2.4 GHz, caminho bluez = Bluetooth, senão USB); guardar o horário da última leitura do AULA para "visto há X"; distinguir carga completa (FULLY_CHARGED) de carregando.
+- Um periférico do UPower com 0% e estado desconhecido deixa o ícone do painel vermelho (mesmo mapeamento do código antigo). Ignorar 0% com estado desconhecido?
