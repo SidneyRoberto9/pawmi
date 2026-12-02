@@ -5,6 +5,8 @@
 # build-<epoch>/ espelha dist/src (extension/ e core/ lado a lado), então os imports ../core/*.js resolvem.
 set -e
 cd "$(dirname "$0")"
+# tsc -b deixa no dist a saída de fontes apagadas, e o glob abaixo as mandaria junto.
+rm -rf dist
 npm run build >/dev/null
 uuid=sid-battery@sid.local
 dest=.local/share/gnome-shell/extensions/$uuid
