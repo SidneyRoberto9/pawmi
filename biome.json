@@ -53,14 +53,7 @@
       "!release",
       "!tests/fixtures",
       "!.superpowers",
-      "!src/**/*.base.css",
-      "!check.js",
-      "!frames.js",
-      "!devices.js",
-      "!main.js",
-      "!extension.js",
-      "!probe.js",
-      "!stylesheet.css"
+      "!src/**/*.base.css"
     ]
   }
 }

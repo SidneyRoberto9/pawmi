@@ -76,15 +76,30 @@ ter uma app própria que cresça para teclado, fone e o que mais for conectado.
 
 ## Arquivos
 
-`~/www/personal/sid-battery/`: `metadata.json`, `extension.js` (UI), `devices.js` (fontes,
-sem St, roda fora do shell para teste), `stylesheet.css`, `70-rapoo-hidraw.rules`,
-`70-aula-hidraw.rules`, `deploy.sh`, `check.js` (asserts dos parsers de frame).
+`~/www/linux/sid-battery/`, em TypeScript (npm, Biome):
+
+- `src/core/` (puro, sem `gi://`, testado no Node): `types.ts`, `frames.ts` (parsers do
+  Rapoo e do AULA), `upower.ts` (tipo, conexão e carga vindos do UPower), `view.ts`
+  (ordem, linhas e estado do painel).
+- `src/extension/`: `extension.ts` (casca fixa que carrega o build mais novo), `main.ts`
+  (enable/disable), `devices.ts` (fontes, sem St, roda fora do shell), `indicator.ts`,
+  `popover.ts`, `icons.ts`, `stylesheet.base.css`, `metadata.json`, `probe.ts`.
+- `data/70-rapoo-hidraw.rules`, `data/70-aula-hidraw.rules`; `tests/core/*.test.ts` e
+  `tests/fixtures/` (descritores HID reais).
+- `npm run build` gera `dist/src/`. `deploy.sh` instala no sid: `extension.js`,
+  `metadata.json` e `stylesheet.css` na raiz da extensão, e o resto do código em
+  `build-<epoch>/extension/` e `build-<epoch>/core/`, espelhando `dist/src`.
 
 ## Verificação
 
-- `gjs -m check.js`: parsers do Rapoo e do AULA com os frames reais capturados.
-- `gjs -m devices.js` no sid: lista os dispositivos reais encontrados.
-- Depois do logout/login: a barra mostra os itens.
+- `npm test`: parsers do Rapoo e do AULA com os frames reais capturados, mapeamento do
+  UPower e modelo da view. `npm run check`: Biome.
+- `probe.js` no sid: copiar `dist/src/core` e `dist/src/extension` lado a lado e rodar
+  `gjs -m extension/probe.js 10`; lista os dispositivos reais e termina com
+  `fd before N after N` (N igual, sem vazar fd).
+- `./check-reload.sh`: num GNOME headless no sid, um build novo entra sem logout (`OK`).
+- `./deploy.sh`: instala e recarrega (`Recarregada.`). Mudança em `extension.js` ou
+  `metadata.json` ainda pede logout/login.
 
 ## Fica para quem constrói
 
