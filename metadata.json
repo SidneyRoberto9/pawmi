@@ -1,0 +1,6 @@
+{
+    "uuid": "sid-battery@sid.local",
+    "name": "Sid Battery",
+    "description": "Bateria do mouse, teclados e fones sem fio do sid.",
+    "shell-version": ["46"]
+}

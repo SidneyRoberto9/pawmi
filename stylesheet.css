@@ -1,0 +1,5 @@
+.sb-box { spacing: 20px; }
+#panel .panel-button .sb-box .system-status-icon { margin-left: 0; padding-left: 0; }
+.sb-label { padding-left: 4px; font-size: 10pt; font-feature-settings: "tnum"; }
+.sb-t1 { color: #f6d32d; }
+.sb-t2 { color: #f66151; }
