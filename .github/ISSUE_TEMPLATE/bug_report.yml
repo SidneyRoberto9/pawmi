@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in sid-battery does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. The more of the fields below you fill in, the faster it can be fixed.
+  - type: input
+    id: gnome-shell
+    attributes:
+      label: GNOME Shell version
+      description: Output of `gnome-shell --version`.
+      placeholder: GNOME Shell 46.0
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution
+      description: Name and version, and whether you use Wayland or X11.
+      placeholder: Zorin OS 18, Wayland
+    validations:
+      required: true
+  - type: textarea
+    id: device
+    attributes:
+      label: Device and connection
+      description: Which device is wrong or missing, and how it connects (Bluetooth, 2.4 GHz receiver, USB cable). For a receiver, include the USB id from `lsusb` (for example `24ae:1230` or `3554:fa09`).
+      placeholder: AULA F87 Pro on its 2.4 GHz receiver, 3554:fa09
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, in order?
+      placeholder: |
+        1. Plug in the receiver
+        2. Open the top-bar popover
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Shell logs
+      description: Output of `journalctl --user -b -g 'sid-battery|JS ERROR' --since -10min`.
+      render: shell
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag and drop images here if they help.
