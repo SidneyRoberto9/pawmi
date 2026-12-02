@@ -1,6 +1,7 @@
 {
-  "uuid": "sid-battery@sid.local",
+  "uuid": "sid-battery@sidneyroberto9.github.io",
   "name": "Sid Battery",
-  "description": "Bateria do mouse, teclados e fones sem fio do sid.",
-  "shell-version": ["46"]
+  "description": "Battery level of wireless mice, keyboards, headsets and speakers in one top-bar icon.",
+  "shell-version": ["46"],
+  "url": "https://github.com/SidneyRoberto9/sid-battery"
 }

@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 npm run build >/dev/null
-uuid=sid-battery@sid.local
+uuid=sid-battery@sidneyroberto9.github.io
 dest=.local/share/gnome-shell/extensions/$uuid
 build=build-$(date +%s)
 out=dist/src/extension

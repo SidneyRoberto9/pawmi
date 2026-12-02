@@ -9,7 +9,7 @@ ter uma app própria que cresça para teclado, fone e o que mais for conectado.
 
 ## Objetivos
 
-- Extensão GNOME independente `sid-battery@sid.local` (GNOME 46, Wayland), só no sid.
+- Extensão GNOME independente `sid-battery@sidneyroberto9.github.io` (GNOME 46, Wayland), só no sid.
 - Um item por dispositivo: ícone do tipo + porcentagem. Dispositivo ausente não aparece.
 - Fontes:
   - **Bluetooth e qualquer coisa que o UPower já conhece** (fone Soundcore Q45, LOGI M240,

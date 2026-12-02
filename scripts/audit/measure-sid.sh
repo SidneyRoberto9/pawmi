@@ -8,7 +8,7 @@ if [ -z "$IN_DBUS" ]; then
     export XDG_DATA_HOME=$H/data XDG_CONFIG_HOME=$H/config XDG_RUNTIME_DIR=$H/run XDG_CACHE_HOME=$H/cache IN_DBUS=1
     exec dbus-run-session -- sh "$0" "$MODE"
 fi
-U=sid-battery@sid.local
+U=sid-battery@sidneyroberto9.github.io
 IDLE=${IDLE:-300}
 gsettings set org.gnome.shell disable-user-extensions false
 if [ "$MODE" = A ]; then
