@@ -44,6 +44,16 @@ export const devicesEqual = (a: Device, b: Device): boolean =>
   a.charge === b.charge &&
   a.conn === b.conn
 
+// A new reading that changes nothing visible only refreshes seenAt on the object the UI already holds, so the
+// popover sees the device as live without a rebuild.
+export const mergeDevice = (old: Device | undefined, dev: Device): { device: Device; changed: boolean } => {
+  if (old && devicesEqual(old, dev)) {
+    old.seenAt = dev.seenAt
+    return { device: old, changed: false }
+  }
+  return { device: dev, changed: true }
+}
+
 export const sortDevices = (list: Device[]): Device[] =>
   [...list].sort(
     (a, b) =>

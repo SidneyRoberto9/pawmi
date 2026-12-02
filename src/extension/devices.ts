@@ -7,7 +7,7 @@ import UPowerGlib from "gi://UPowerGlib"
 import { AULA_REQUEST, aulaReply, rapooFrame, receiverKind } from "../core/frames.js"
 import type { Device } from "../core/types.js"
 import { chargeOf, connOf, kindOf } from "../core/upower.js"
-import { devicesEqual, sortDevices } from "../core/view.js"
+import { mergeDevice, sortDevices } from "../core/view.js"
 
 type Receiver = "rapoo" | "aula"
 
@@ -138,12 +138,12 @@ export class Devices {
     return sortDevices([...this.devs.values()])
   }
 
-  // Guarda sempre o seenAt novo, mas só avisa quando algo visível mudou.
+  // Guarda sempre o seenAt novo (no mesmo objeto que a UI já tem), mas só avisa quando algo visível mudou.
   private set(id: string, dev: Device | null): void {
-    const old = this.devs.get(id)
     if (dev) {
-      this.devs.set(id, dev)
-      if (old && devicesEqual(old, dev)) {
+      const { device, changed } = mergeDevice(this.devs.get(id), dev)
+      this.devs.set(id, device)
+      if (!changed) {
         return
       }
     } else if (!this.devs.delete(id)) {

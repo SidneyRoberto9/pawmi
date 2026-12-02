@@ -1,7 +1,16 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { Device } from "../../src/core/types.js"
-import { devicesEqual, panelState, rowOf, STALE_MS, seenText, sortDevices, summary } from "../../src/core/view.js"
+import {
+  devicesEqual,
+  mergeDevice,
+  panelState,
+  rowOf,
+  STALE_MS,
+  seenText,
+  sortDevices,
+  summary,
+} from "../../src/core/view.js"
 
 const NOW = 10_000_000
 const dev = (o: Partial<Device>): Device => ({
@@ -49,6 +58,17 @@ test("seenText floors and has a 1 min minimum", () => {
 test("devicesEqual ignores seenAt", () => {
   assert.equal(devicesEqual(dev({ seenAt: 1 }), dev({ seenAt: 2 })), true)
   assert.equal(devicesEqual(dev({}), dev({ pct: 61 })), false)
+})
+
+test("mergeDevice keeps the old object with the new seenAt when nothing visible changed", () => {
+  const old = dev({ seenAt: 1 })
+  const same = mergeDevice(old, dev({ seenAt: 2 }))
+  assert.equal(same.device, old)
+  assert.equal(same.changed, false)
+  assert.equal(old.seenAt, 2)
+  const next = dev({ pct: 61, seenAt: 3 })
+  assert.deepEqual(mergeDevice(old, next), { device: next, changed: true })
+  assert.deepEqual(mergeDevice(undefined, next), { device: next, changed: true })
 })
 
 test("sortDevices orders by kind, name, id", () => {
