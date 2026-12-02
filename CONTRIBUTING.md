@@ -1,10 +1,10 @@
-# Contributing to sid-battery
+# Contributing to pawmi
 
 Thanks for helping. Bug reports, feature ideas and pull requests are all welcome. By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## How it is built
 
-sid-battery is a single GNOME Shell extension. It has no daemon and no helper process; everything runs inside GNOME Shell, so all I/O has to be asynchronous.
+pawmi is a single GNOME Shell extension. It has no daemon and no helper process; everything runs inside GNOME Shell, so all I/O has to be asynchronous.
 
 - `src/core/`: pure TypeScript with no `gi://` imports. The Rapoo and AULA frame parsers, the UPower mapping and the view model live here and are unit-tested with `node --test`.
 - `src/extension/`: the part that runs in the Shell. `extension.js` is a small fixed loader that imports the newest `build-<epoch>/` folder; `main.ts` enables and disables, `devices.ts` reads the sources (UPower over D-Bus, hidraw over GUdev), `indicator.ts` and `popover.ts` draw the UI.
@@ -27,7 +27,7 @@ npm run format  # fix formatting
 
 ### Testing the extension
 
-GNOME Shell loads extensions from `~/.local/share/gnome-shell/extensions/sid-battery@sidneyroberto9.github.io/`. `./install.sh` puts a build there. On Wayland a real session only loads a new or changed `extension.js` or `metadata.json` after you log out and back in; a change to anything under `build-<epoch>/` loads on a disable and enable of the extension (`gnome-extensions disable` / `enable`, with a pause of one second between them).
+GNOME Shell loads extensions from `~/.local/share/gnome-shell/extensions/pawmi@sidneyroberto9.github.io/`. `./install.sh` puts a build there. On Wayland a real session only loads a new or changed `extension.js` or `metadata.json` after you log out and back in; a change to anything under `build-<epoch>/` loads on a disable and enable of the extension (`gnome-extensions disable` / `enable`, with a pause of one second between them).
 
 To list the devices the extension sees, without the Shell, copy `dist/src/core` and `dist/src/extension` side by side and run `gjs -m extension/probe.js 10`. It ends with `fd before N after N` (the two numbers must match, which means no file descriptor leaks).
 

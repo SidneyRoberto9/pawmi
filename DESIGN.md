@@ -1,4 +1,4 @@
-# DESIGN.md · sid-battery
+# DESIGN.md · pawmi
 
 > Se este arquivo e o código discordarem, o código vale até a pessoa decidir. Anote o conflito em Perguntas abertas.
 
@@ -66,6 +66,7 @@ Doop `VMfOKaN7Bp`). Nenhuma cor nova fora dessa lista. Regra 60-30-10:
 - 2026-12-01 — Ordem: mouse, teclado, headset, fone, caixinha, controle, celular, tablet, caneta, touchpad, outro.
 - 2026-12-01 — Código reorganizado como o sid-mixer: TypeScript, Biome, `src/core` puro testado no node e `src/extension` em GJS; o deploy manda `build-<epoch>/extension` e `build-<epoch>/core` lado a lado.
 - 2026-12-01 — Leitura repetida do Rapoo/AULA só atualiza o horário (`seenAt`) sem redesenhar; o popover pula a reconstrução quando as linhas não mudaram (auditoria em `docs/2026-12-01-resource-audit.md`).
+- 2026-12-02 — Nome do app: Pawmi (antes sid-battery), seguindo a linha de nomes de Pokémon do autor; UUID pawmi@sidneyroberto9.github.io.
 
 ## Perguntas abertas
 - Rodapé do popover: só resumo (suposto). Uma ação como "Configurações Bluetooth" entra se for pedida.

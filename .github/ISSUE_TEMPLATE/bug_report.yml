@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in sid-battery does not work as expected
+description: Something in pawmi does not work as expected
 labels: ["bug"]
 body:
   - type: markdown
@@ -57,7 +57,7 @@ body:
     id: logs
     attributes:
       label: Shell logs
-      description: Output of `journalctl --user -b -g 'sid-battery|JS ERROR' --since -10min`.
+      description: Output of `journalctl --user -b -g 'pawmi|JS ERROR' --since -10min`.
       render: shell
   - type: textarea
     id: screenshots

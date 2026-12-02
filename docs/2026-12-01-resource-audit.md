@@ -1,10 +1,10 @@
-# Auditoria de recursos do sid-battery (2026-12-01)
+# Auditoria de recursos do pawmi (2026-12-01)
 
-Este documento registra quanto o sid-battery custa ao gnome-shell, como isso foi medido e quais otimizações foram aplicadas ou deixadas de fora.
+Este documento registra quanto o pawmi custa ao gnome-shell, como isso foi medido e quais otimizações foram aplicadas ou deixadas de fora.
 
 ## Método
 
-Todas as medições rodaram no `sid`, num GNOME Shell 46 headless isolado, montado do mesmo jeito que o `check-reload.sh`. Cada execução usa um `dbus-run-session` próprio, com os diretórios XDG em `~/.cache/sid-battery-headless`, e sobe `gnome-shell --headless --wayland --no-x11 --virtual-monitor 1280x800`. A extensão `unsafe@test` fica ligada para que o `org.gnome.Shell.Eval` funcione. A sessão gráfica real do usuário não foi tocada, e nenhuma configuração do sistema foi alterada.
+Todas as medições rodaram no `sid`, num GNOME Shell 46 headless isolado, montado do mesmo jeito que o `check-reload.sh`. Cada execução usa um `dbus-run-session` próprio, com os diretórios XDG em `~/.cache/pawmi-headless`, e sobe `gnome-shell --headless --wayland --no-x11 --virtual-monitor 1280x800`. A extensão `unsafe@test` fica ligada para que o `org.gnome.Shell.Eval` funcione. A sessão gráfica real do usuário não foi tocada, e nenhuma configuração do sistema foi alterada.
 
 Os dispositivos eram reais: o receptor Rapoo (hidraw2), o receptor AULA (hidraw5) e o fone EDIFIER W800BT Plus pelo UPower.
 
@@ -20,8 +20,8 @@ Os scripts ficam em `scripts/audit/`:
 
 As execuções foram estas:
 
-- **A**: shell com o sid-battery desligado, 5 min ocioso.
-- **B**: shell com o sid-battery ligado, 5 min ocioso. Na mesma sessão, o popover fica aberto por 2 min via Eval (`menu.open()`) e depois é fechado. Em seguida vêm 20 ciclos de disable/enable via Eval, com `imports.system.gc()` chamado antes de cada leitura.
+- **A**: shell com o pawmi desligado, 5 min ocioso.
+- **B**: shell com o pawmi ligado, 5 min ocioso. Na mesma sessão, o popover fica aberto por 2 min via Eval (`menu.open()`) e depois é fechado. Em seguida vêm 20 ciclos de disable/enable via Eval, com `imports.system.gc()` chamado antes de cada leitura.
 - **C**: igual à parte do popover da execução B, mas com a otimização aplicada.
 
 ### Limites do método
@@ -83,9 +83,9 @@ O resultado bate com o esperado: um tick de 30 s por receptor AULA e nenhum time
 | fds | 60 | 57 | 60 |
 | RSS (depois do GC) | 297,9 MB | 298,3 MB | 298,4 MB |
 | Atores no palco (total) | 2563 | 2486 | 2509 |
-| Atores com classe `sid-battery` | 47 | **0** | 8 |
+| Atores com classe `pawmi` | 47 | **0** | 8 |
 
-- Nenhum fd vaza. Desligada, a extensão não deixa nenhum ator `sid-battery` no palco. O timer do AULA que existia antes dos ciclos já não existe depois do disable.
+- Nenhum fd vaza. Desligada, a extensão não deixa nenhum ator `pawmi` no palco. O timer do AULA que existia antes dos ciclos já não existe depois do disable.
 - Os 15 atores a mais com a extensão ligada são o `PanelMenu.Button` e o menu do shell, que não carregam a classe da extensão. Depois de religar, só existem os 8 atores do esqueleto do popover, porque as linhas só são montadas quando o popover abre.
 - O RSS subiu 0,45 MB em 20 ciclos, cerca de 22 KB por ciclo. O RSS também não cai quando a extensão é desligada, porque o malloc e o heap do GJS não devolvem memória ao sistema. Esse número está no nível do ruído e não indica vazamento. Os indicadores que apontariam vazamento (fds e contagem de atores) estão estáveis.
 
@@ -119,7 +119,7 @@ O resultado bate com o esperado: um tick de 30 s por receptor AULA e nenhum time
 
 ## Conclusão
 
-Com o popover fechado, o sid-battery custa ao gnome-shell:
+Com o popover fechado, o pawmi custa ao gnome-shell:
 
 - 3 fds;
 - cerca de 0,5 troca de contexto por segundo;

@@ -1,11 +1,13 @@
-# sid-battery
+# Pawmi
+
+Named after Pawmi, the electric-mouse Pokémon.
 
 The battery of your wireless mouse, keyboards, headsets and speakers in one GNOME top-bar icon.
 
-[![CI](https://github.com/SidneyRoberto9/sid-battery/actions/workflows/ci.yml/badge.svg)](https://github.com/SidneyRoberto9/sid-battery/actions/workflows/ci.yml)
+[![CI](https://github.com/SidneyRoberto9/pawmi/actions/workflows/ci.yml/badge.svg)](https://github.com/SidneyRoberto9/pawmi/actions/workflows/ci.yml)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 
-![The sid-battery popover open under the GNOME top bar, listing a Rapoo mouse at 15% and a Bluetooth headset at 41%](docs/screenshots/popover.png)
+![The pawmi popover open under the GNOME top bar, listing a Rapoo mouse at 15% and a Bluetooth headset at 41%](docs/screenshots/popover.png)
 
 - **One icon in the top bar,** coloured by the lowest battery: normal, low (20% or less), critical (10% or less), or charging. It hides itself when no wireless device is connected.
 - **A popover with one row per device.** Each row has the real device type icon (mouse, keyboard, headset, headphones, speaker, game controller, phone and more), the connection (Bluetooth, 2.4 GHz receiver or USB), the percentage, whether it is charging or on the cable, and "last seen" for keyboards that went to sleep.
@@ -25,12 +27,12 @@ The interface is in Brazilian Portuguese.
 ## Install
 
 ```bash
-git clone https://github.com/SidneyRoberto9/sid-battery
-cd sid-battery
+git clone https://github.com/SidneyRoberto9/pawmi
+cd pawmi
 ./install.sh
 ```
 
-The script installs for your user (no root), builds the project and enables the extension. On Wayland, log out and back in once so GNOME Shell loads it for the first time. If you already had the older `sid-battery@sid.local` build, the script removes it.
+The script installs for your user (no root), builds the project and enables the extension. On Wayland, log out and back in once so GNOME Shell loads it for the first time. If you already had the older `pawmi@sid.local` build, the script removes it.
 
 ### udev rules for the Rapoo and AULA receivers
 

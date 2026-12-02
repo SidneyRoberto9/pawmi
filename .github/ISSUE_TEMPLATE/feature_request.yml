@@ -1,26 +1,26 @@
 name: Feature request
-description: Suggest an idea or an improvement for sid-battery
+description: Suggest an idea or an improvement for pawmi
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
       label: What are you trying to do?
-      description: Describe the problem or the workflow, not only the solution. For example "I want to see the battery of my keyboard model, which the receiver reports but sid-battery ignores".
+      description: Describe the problem or the workflow, not only the solution. For example "I want to see the battery of my keyboard model, which the receiver reports but pawmi ignores".
     validations:
       required: true
   - type: textarea
     id: solution
     attributes:
       label: What would you like to happen?
-      description: How could sid-battery help? Sketches and screenshots are welcome.
+      description: How could pawmi help? Sketches and screenshots are welcome.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives you considered
-      description: Other ways you solve this today, with or without sid-battery.
+      description: Other ways you solve this today, with or without pawmi.
   - type: textarea
     id: context
     attributes:

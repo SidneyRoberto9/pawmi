@@ -2,25 +2,25 @@
 
 ## Supported versions
 
-Only the latest release of sid-battery receives security fixes. If you are on an older version, update first and check whether the problem is still there.
+Only the latest release of pawmi receives security fixes. If you are on an older version, update first and check whether the problem is still there.
 
 ## Reporting a vulnerability
 
 Please report vulnerabilities privately, not in a public issue.
 
-Use GitHub private vulnerability reporting: open the [Security tab](https://github.com/SidneyRoberto9/sid-battery/security) of the repository and choose "Report a vulnerability", or go straight to [the advisory form](https://github.com/SidneyRoberto9/sid-battery/security/advisories/new).
+Use GitHub private vulnerability reporting: open the [Security tab](https://github.com/SidneyRoberto9/pawmi/security) of the repository and choose "Report a vulnerability", or go straight to [the advisory form](https://github.com/SidneyRoberto9/pawmi/security/advisories/new).
 
 Please include:
 
 - what the problem is and what an attacker could do with it,
-- the steps to reproduce it, with the sid-battery version and GNOME Shell version,
-- a proof of concept or logs if you have them (`journalctl --user -b -g 'sid-battery|JS ERROR'`).
+- the steps to reproduce it, with the pawmi version and GNOME Shell version,
+- a proof of concept or logs if you have them (`journalctl --user -b -g 'pawmi|JS ERROR'`).
 
 You will get a reply on the advisory thread. Once a fix is released, the advisory is published and you are credited, unless you prefer to stay anonymous.
 
 ## Scope
 
-sid-battery runs entirely as your own user, inside GNOME Shell. It does not listen on the network, spawns no processes and needs no root access to run. The only root step is the optional installation of two udev rules, which you review and install yourself.
+pawmi runs entirely as your own user, inside GNOME Shell. It does not listen on the network, spawns no processes and needs no root access to run. The only root step is the optional installation of two udev rules, which you review and install yourself.
 
 In scope:
 
