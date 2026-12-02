@@ -54,11 +54,13 @@ export const mergeDevice = (old: Device | undefined, dev: Device): { device: Dev
   return { device: dev, changed: true }
 }
 
+const shownName = (d: Device): string => d.name.trim() || KIND_LABEL[d.kind]
+
 export const sortDevices = (list: Device[]): Device[] =>
   [...list].sort(
     (a, b) =>
       KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
-      a.name.localeCompare(b.name) ||
+      shownName(a).localeCompare(shownName(b)) ||
       a.id.localeCompare(b.id)
   )
 
@@ -95,17 +97,18 @@ const stateOf = (d: Device, stale: boolean): RowState => {
 
 export const rowOf = (d: Device, nowMs: number): Row => {
   const age = d.seenAt === null ? 0 : nowMs - d.seenAt
-  const state = stateOf(d, d.seenAt !== null && age > STALE_MS)
+  const live = stateOf(d, false)
+  const state = d.seenAt !== null && age > STALE_MS ? "stale" : live
   let value = d.pct === null ? "" : `${d.pct}%`
-  if (state === "cable") {
+  if (live === "cable") {
     value = "no cabo"
-  } else if (state === "unknown") {
+  } else if (live === "unknown") {
     value = "carregando"
   }
   return {
     id: d.id,
     kind: d.kind,
-    name: d.name.trim() || KIND_LABEL[d.kind],
+    name: shownName(d),
     conn: d.conn,
     connLabel: CONN_LABEL[d.conn],
     state,

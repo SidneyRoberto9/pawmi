@@ -39,6 +39,14 @@ test("rowOf covers the 8 row states", () => {
     const r = rowOf(dev(o), NOW)
     assert.deepEqual([r.state, r.value, r.fill, r.seen], [state, value, fill, seen])
   }
+  const old = NOW - STALE_MS - 1
+  for (const [o, value] of [
+    [{ pct: null, charge: "cable" }, "no cabo"],
+    [{ pct: null, charge: "charging" }, "carregando"],
+  ] as [Partial<Device>, string][]) {
+    const r = rowOf(dev({ ...o, seenAt: old }), NOW)
+    assert.deepEqual([r.state, r.value, r.fill], ["stale", value, 0])
+  }
   assert.equal(rowOf(dev({}), NOW).connLabel, "Receptor 2.4 GHz")
 })
 
@@ -80,6 +88,17 @@ test("sortDevices orders by kind, name, id", () => {
   assert.deepEqual(
     out.map((d) => d.id),
     ["a", "b", "c"]
+  )
+})
+
+test("sortDevices sorts by the displayed name", () => {
+  const out = sortDevices([
+    dev({ id: "a", kind: "speaker", name: "Zeta" }),
+    dev({ id: "b", kind: "speaker", name: " " }),
+  ])
+  assert.deepEqual(
+    out.map((d) => d.id),
+    ["b", "a"]
   )
 })
 
