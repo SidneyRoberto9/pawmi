@@ -1,0 +1,25 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+# aquecimento 30 s; estado: state=1 impl=true err=
+# dispositivos: [[\"Rapoo\",15,\"discharging\"],[\"AULA\",100,\"discharging\"],[\"EDIFIER W800BT Plus\",42,\"discharging\"]]
+mode,phase,t_s,rss_kb,cpu_ticks,fds,vcsw,nvcsw
+# timers com popover fechado: tickId=0 nodes=[[\"aula\",1694,0],[\"rapoo\",0,0]]
+# popover aberto: open=true tickId=2734 rows=3 actors=47 footer=3 periféricos · 1 baixo
+C,open,31,285120,272,59,2288,203
+C,open,41,285612,276,59,2390,210
+C,open,51,285532,279,59,2554,216
+C,open,61,285476,281,61,2611,217
+C,open,71,285480,282,60,2660,218
+C,open,81,285484,282,60,2668,218
+C,open,91,285536,284,60,2715,218
+C,open,101,285468,285,60,2761,220
+C,open,111,285492,288,60,2933,225
+C,open,121,285552,289,60,2980,227
+C,open,131,285604,291,60,3026,228
+C,open,141,285672,293,60,3108,230
+C,open,151,285732,294,60,3121,231
+# bench render x200: 8.3 us/render, mesmo ator=true
+# popover fechado: open=false tickId=0 fonte 2734 viva=false
+C,closed,152,285720,296,60,3167,241
+# loader: 31.4 us por listagem
+# log:
+gnome-shell-calendar-server[657051]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

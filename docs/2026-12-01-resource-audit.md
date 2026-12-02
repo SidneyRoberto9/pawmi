@@ -16,7 +16,7 @@ Os scripts ficam em `scripts/audit/`:
   - o tempo de CPU (`utime + stime` em `/proc/<pid>/stat`, em ticks de 10 ms);
   - o número de fds (`/proc/<pid>/fd`);
   - as trocas de contexto voluntárias e involuntárias, somadas em todas as threads (`/proc/<pid>/task/*/status`).
-- As saídas brutas estão em `run-A.txt`, `run-B.txt` e `run-C.txt`, na mesma pasta.
+- As saídas brutas estão em `run-A.txt`, `run-B.txt` e `run-C.txt`, em `scripts/audit/`.
 
 As execuções foram estas:
 

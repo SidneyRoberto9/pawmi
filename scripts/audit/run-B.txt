@@ -1,0 +1,62 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+# aquecimento 30 s; estado: state=1 impl=true err=
+# dispositivos: [[\"Rapoo\",15,\"discharging\"],[\"AULA\",100,\"discharging\"],[\"EDIFIER W800BT Plus\",43,\"discharging\"]]
+mode,phase,t_s,rss_kb,cpu_ticks,fds,vcsw,nvcsw
+B,idle,30,282088,210,59,2780,90
+B,idle,40,283296,214,59,2854,94
+B,idle,50,283312,216,59,3026,97
+B,idle,60,283300,218,59,3065,97
+B,idle,70,283360,219,60,3133,99
+B,idle,80,283292,220,60,3175,100
+B,idle,90,283352,222,60,3186,100
+B,idle,100,283336,223,60,3232,100
+B,idle,110,283308,225,60,3416,106
+B,idle,120,283332,227,60,3466,106
+B,idle,130,283384,229,60,3511,108
+B,idle,140,283316,230,60,3556,110
+B,idle,150,283376,231,60,3567,110
+B,idle,160,283292,232,60,3618,110
+B,idle,170,283360,235,60,3815,110
+B,idle,180,283412,236,60,3855,111
+B,idle,190,283340,237,60,3902,112
+B,idle,200,283268,239,60,3951,114
+B,idle,210,283328,240,60,3974,114
+B,idle,220,283384,241,60,4022,116
+B,idle,230,283380,244,60,4211,127
+B,idle,240,283364,246,60,4256,127
+B,idle,250,283424,247,60,4315,130
+B,idle,260,283356,248,60,4356,130
+B,idle,270,283364,248,60,4363,130
+B,idle,280,283408,248,60,4372,130
+B,idle,290,283400,252,60,4561,136
+B,idle,300,283328,253,60,4625,137
+B,idle,310,283336,255,60,4683,137
+B,idle,320,283272,256,60,4720,138
+B,idle,330,283280,256,60,4726,138
+# timers com popover fechado: tickId=0 nodes=[[\"aula\",1693,0],[\"rapoo\",0,0]]
+# popover aberto: open=true tickId=3499 rows=3 actors=47 footer=3 periféricos · 1 baixo
+B,open,331,289428,268,60,4928,143
+B,open,341,289304,270,60,4986,143
+B,open,351,289300,272,60,5088,143
+B,open,361,289476,275,60,5220,149
+B,open,371,289388,278,60,5272,149
+B,open,381,289364,279,60,5309,148
+B,open,391,289456,282,60,5405,154
+B,open,401,289440,283,60,5417,154
+B,open,411,289348,285,60,5445,152
+B,open,422,289520,289,60,5681,158
+B,open,432,289436,290,60,5716,159
+B,open,442,289348,292,60,5764,160
+B,open,452,289500,294,60,5843,162
+# bench render x200: 2028.2 us/render, mesmo ator=false
+# popover fechado: open=false tickId=0 fonte 3499 viva=false
+B,closed,453,297204,373,60,7828,214
+# loader: 49.2 us por listagem
+# antes dos ciclos: actors_total=2563 sid=47
+B,before_cycles,456,297940,383,60,7950,220
+# desligada após 20 ciclos: state=2 actors_total=2486 sid=0 fontes AULA [1693] vivas=0
+B,disabled_after,521,298328,507,57,10900,325
+# religada: state=1 actors_total=2509 sid=8
+B,after_cycles,530,298388,514,60,11172,328
+# log:
+gnome-shell-calendar-server[646235]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting
