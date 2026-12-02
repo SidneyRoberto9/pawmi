@@ -8,7 +8,7 @@ Todas as medições rodaram no `sid`, num GNOME Shell 46 headless isolado, monta
 
 Os dispositivos eram reais: o receptor Rapoo (hidraw2), o receptor AULA (hidraw5) e o fone EDIFIER W800BT Plus pelo UPower.
 
-Os scripts ficam em `.superpowers/sdd/2026-12-01-sid-battery-ts-popover/`:
+Os scripts ficam em `scripts/audit/`:
 
 - `measure.sh A|B|C` roda no sid-pc. Ele compila o projeto, instala o build no diretório headless do sid e executa o script remoto.
 - `measure-sid.sh` roda no sid. Ele espera 30 s de aquecimento e depois lê do processo gnome-shell, a cada 10 s:
