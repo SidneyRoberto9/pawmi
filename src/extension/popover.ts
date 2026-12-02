@@ -76,7 +76,7 @@ const rowActor = (row: Row): St.BoxLayout => {
 }
 
 // Doop frame 1.1: header, section label, scrolling rows, footer with the summary. Rows are rebuilt only while
-// the popover is open; a 30 s tick keeps "visto há" current.
+// the popover is open and only when a row changed; a 30 s tick keeps "visto há" current.
 export class Popover {
   readonly actor = new St.BoxLayout({ vertical: true, style_class: "sid-battery-popover" })
   private scroll = new St.ScrollView({
@@ -90,6 +90,8 @@ export class Popover {
   private list: Device[] = []
   private open = false
   private tickId = 0
+  // The rows on screen, serialised: equal rows build identical actors, so a tick that changes nothing skips the rebuild.
+  private shown = ""
 
   constructor() {
     this.scroll.add_child(this.body)
@@ -135,6 +137,11 @@ export class Popover {
   private render(): void {
     const now = GLib.get_monotonic_time() / 1000
     const rows = this.list.map((d) => rowOf(d, now))
+    const shown = JSON.stringify(rows)
+    if (shown === this.shown) {
+      return
+    }
+    this.shown = shown
     this.body.destroy_all_children()
     for (const row of rows) {
       this.body.add_child(rowActor(row))
