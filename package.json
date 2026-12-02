@@ -5,6 +5,10 @@
   "type": "module",
   "description": "Battery levels of wireless mouse, keyboards and headsets for GNOME Shell",
   "license": "GPL-2.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SidneyRoberto9/sid-battery.git"
+  },
   "engines": {
     "node": ">=20"
   },
