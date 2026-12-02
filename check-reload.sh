@@ -2,8 +2,6 @@
 # Roda no sid-pc: no GNOME headless do sid, confere que um build-* novo entra sem logout.
 set -e
 cd "$(dirname "$0")"
-# tsc -b deixa no dist a saída de fontes apagadas, e o glob abaixo as mandaria junto.
-rm -rf dist
 npm run build >/dev/null
 H=.cache/sid-battery-headless
 ext=$H/data/gnome-shell/extensions/sid-battery@sid.local
