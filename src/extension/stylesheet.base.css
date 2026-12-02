@@ -1,0 +1,203 @@
+/* sid-battery shell stylesheet. Double-brace placeholders are replaced by scripts/gen-css.ts from src/tokens.json
+   (St has no CSS variables). Selectors are doubled with the Shell class where the theme would otherwise win.
+   Panel button and menu frame match sid-mixer; rows follow the Doop component BatteryRow. */
+
+/* Top-bar button. The Shell theme fills panel buttons with an inset box-shadow, so it is reset on every state. */
+#panel .panel-button.sid-battery-indicator {
+  margin: 2px 0;
+  border: 0;
+  border-radius: {{radius-control}};
+  box-shadow: none;
+  background-color: transparent;
+  color: {{color-ink}};
+  font-weight: {{font-weight-regular}};
+  -minimum-hpadding: 4px;
+  -natural-hpadding: 10px;
+}
+
+#panel .panel-button.sid-battery-indicator:hover,
+#panel .panel-button.sid-battery-indicator:focus {
+  box-shadow: none;
+  background-color: {{color-surface-2}};
+}
+
+#panel .panel-button.sid-battery-indicator:active,
+#panel .panel-button.sid-battery-indicator:checked,
+#panel .panel-button.sid-battery-indicator:active:hover,
+#panel .panel-button.sid-battery-indicator:active:focus {
+  box-shadow: none;
+  background-color: {{color-line}};
+}
+
+/* Popover frame: the Shell draws the box in .popup-menu-content, the boxpointer rise is the gap to the panel */
+.popup-menu-boxpointer.sid-battery-menu {
+  -arrow-rise: 6px;
+}
+
+.popup-menu.sid-battery-menu {
+  min-width: 0;
+  font-family: {{font-body}};
+}
+
+.sid-battery-menu .popup-menu-content {
+  padding: 0;
+  background-color: {{color-surface}};
+  border: 1px solid {{color-line}};
+  border-radius: {{radius-card}};
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+}
+
+.sid-battery-popover {
+  width: 398px;
+  color: {{color-ink}};
+  font-family: {{font-body}};
+  font-size: {{text-sm}};
+}
+
+.sid-battery-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid {{color-line}};
+  font-size: {{text-xs}};
+  color: {{color-ink-dim}};
+  letter-spacing: {{tracking-label}};
+}
+
+.sid-battery-section {
+  padding: 12px 16px 2px 16px;
+  font-size: {{text-xs}};
+  color: {{color-ink-dim}};
+  letter-spacing: {{tracking-label}};
+}
+
+/* Seven rows and half of the eighth, as a hint that the list scrolls (Doop frame 1.3) */
+.sid-battery-scroll {
+  max-height: 516px;
+}
+
+.sid-battery-scroll StScrollBar {
+  padding: 0;
+}
+
+.sid-battery-scroll StScrollBar StBin#trough {
+  background-color: transparent;
+}
+
+.sid-battery-scroll StScrollBar StButton#vhandle {
+  background-color: {{color-line-hover}};
+  border: 0;
+  border-radius: {{radius-control}};
+  margin: 0 2px;
+  width: 3px;
+}
+
+/* BatteryRow: tile | name + connection | value, then the level track under the last two columns */
+.sid-battery-row {
+  padding: 10px 16px;
+  spacing: 8px;
+}
+
+.sid-battery-row-head {
+  spacing: 12px;
+}
+
+.sid-battery-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: {{radius-control}};
+  background-color: {{color-surface-2}};
+}
+
+.sid-battery-row-text {
+  spacing: 2px;
+}
+
+.sid-battery-row-name {
+  font-size: {{text-sm}};
+  color: {{color-ink}};
+}
+
+.sid-battery-row-detail {
+  spacing: 6px;
+}
+
+.sid-battery-row-conn {
+  font-size: {{text-xs}};
+  color: {{color-ink-dim}};
+}
+
+.sid-battery-row-value {
+  spacing: 4px;
+}
+
+.sid-battery-row-value-text {
+  font-size: {{text-sm}};
+  font-weight: {{font-weight-strong}};
+  font-feature-settings: "tnum";
+  color: {{color-ok}};
+}
+
+.sid-battery-track {
+  height: 4px;
+  margin-left: 48px;
+  border-radius: {{radius-track}};
+  background-color: {{color-surface-2}};
+}
+
+.sid-battery-fill {
+  height: 4px;
+  border-radius: {{radius-track}};
+  background-color: {{color-ok}};
+}
+
+.sid-battery-low .sid-battery-row-value-text {
+  color: {{color-warn}};
+}
+
+.sid-battery-low .sid-battery-fill {
+  background-color: {{color-warn}};
+}
+
+.sid-battery-critical .sid-battery-row-value-text {
+  color: {{color-danger}};
+}
+
+.sid-battery-critical .sid-battery-fill {
+  background-color: {{color-danger}};
+}
+
+.sid-battery-charging .sid-battery-row-value-text,
+.sid-battery-unknown .sid-battery-row-value-text {
+  color: {{color-accent}};
+}
+
+.sid-battery-charging .sid-battery-fill {
+  background-color: {{color-accent}};
+}
+
+.sid-battery-unknown .sid-battery-row-value-text,
+.sid-battery-cable .sid-battery-row-value-text {
+  font-weight: {{font-weight-regular}};
+}
+
+.sid-battery-cable .sid-battery-row-value-text {
+  color: {{color-ink-dim}};
+}
+
+/* A sleeping keyboard's last reading: dimmed text (ink-dim keeps AA), faint fill; the tile fades in popover.ts */
+.sid-battery-stale .sid-battery-row-name,
+.sid-battery-stale .sid-battery-row-value-text {
+  color: {{color-ink-dim}};
+  font-weight: {{font-weight-regular}};
+}
+
+.sid-battery-stale .sid-battery-fill {
+  background-color: {{color-ink-faint}};
+}
+
+.sid-battery-footer {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-top: 1px solid {{color-line}};
+  font-size: {{text-xs}};
+  color: {{color-ink-dim}};
+}
