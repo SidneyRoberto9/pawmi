@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "@girs/gjs",
+      "@girs/gjs/dom",
+      "@girs/gjs/ambient",
+      "@girs/glib-2.0/ambient",
+      "@girs/gobject-2.0/ambient",
+      "@girs/gio-2.0/ambient",
+      "@girs/upowerglib-1.0/ambient",
+      "@girs/gudev-1.0/ambient",
+      "@girs/gnome-shell/ambient",
+      "@girs/gnome-shell/extensions/global"
+    ]
+  },
+  "include": ["src/extension"],
+  "references": [{ "path": "./tsconfig.core.json" }]
+}
