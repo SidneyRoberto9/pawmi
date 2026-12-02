@@ -5,7 +5,7 @@ import { clearIconCache } from "./icons.js"
 import { Indicator } from "./indicator.js"
 
 // Carregada pelo extension.js da pasta build-* mais nova (ver deploy.sh).
-export default class SidBattery {
+export default class Pawmi {
   private devices: Devices | null = null
   private indicator: Indicator | null = null
 

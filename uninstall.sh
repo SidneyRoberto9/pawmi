@@ -3,8 +3,8 @@
 # removing them needs root, so the command is printed at the end.
 set -euo pipefail
 
-UUID="sid-battery@sidneyroberto9.github.io"
-OLD_UUID="sid-battery@sid.local"
+UUID="pawmi@sidneyroberto9.github.io"
+OLD_UUIDS=(sid-battery@sid.local sid-battery@sidneyroberto9.github.io)
 RULES=(70-rapoo-hidraw.rules 70-aula-hidraw.rules)
 
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
@@ -14,14 +14,15 @@ say() { printf '==> %s\n' "$*"; }
 warn() { printf 'warning: %s\n' "$*" >&2; }
 
 say "Disabling the GNOME Shell extension"
-for uuid in "$UUID" "$OLD_UUID"; do
+for uuid in "$UUID" "${OLD_UUIDS[@]}"; do
   if [[ -d $EXT_BASE/$uuid ]] && ! gnome-extensions disable "$uuid" 2>/dev/null; then
     warn "Could not disable $uuid (GNOME Shell may not know it). Continuing."
   fi
 done
 
 say "Removing installed files"
-rm -rf "${EXT_BASE:?}/$UUID" "${EXT_BASE:?}/$OLD_UUID"
+rm -rf "${EXT_BASE:?}/$UUID"
+for old in "${OLD_UUIDS[@]}"; do rm -rf "${EXT_BASE:?}/$old"; done
 
 installed=()
 for r in "${RULES[@]}"; do

@@ -23,10 +23,10 @@ const label = (styleClass: string, text = ""): St.Label => new St.Label({ style_
 const center = { y_align: Clutter.ActorAlign.CENTER }
 
 const rowActor = (row: Row): St.BoxLayout => {
-  const actor = new St.BoxLayout({ vertical: true, style_class: `sid-battery-row sid-battery-${row.state}` })
+  const actor = new St.BoxLayout({ vertical: true, style_class: `pawmi-row pawmi-${row.state}` })
 
-  const head = new St.BoxLayout({ style_class: "sid-battery-row-head" })
-  const tile = new St.Bin({ style_class: "sid-battery-tile", ...center })
+  const head = new St.BoxLayout({ style_class: "pawmi-row-head" })
+  const tile = new St.Bin({ style_class: "pawmi-tile", ...center })
   const icon = makeIcon(row.kind, "ink", 20)
   icon.set({ x_align: Clutter.ActorAlign.CENTER, ...center })
   tile.set_child(icon)
@@ -34,38 +34,38 @@ const rowActor = (row: Row): St.BoxLayout => {
     tile.opacity = 128
   }
 
-  const text = new St.BoxLayout({ vertical: true, x_expand: true, style_class: "sid-battery-row-text", ...center })
-  const name = label("sid-battery-row-name", row.name)
+  const text = new St.BoxLayout({ vertical: true, x_expand: true, style_class: "pawmi-row-text", ...center })
+  const name = label("pawmi-row-name", row.name)
   name.x_expand = true
-  const detail = new St.BoxLayout({ style_class: "sid-battery-row-detail" })
+  const detail = new St.BoxLayout({ style_class: "pawmi-row-detail" })
   const conn = makeIcon(row.conn, "dim", 12)
   conn.set(center)
   detail.add_child(conn)
-  detail.add_child(label("sid-battery-row-conn", row.connLabel))
+  detail.add_child(label("pawmi-row-conn", row.connLabel))
   if (row.seen) {
-    detail.add_child(label("sid-battery-row-conn", `· ${row.seen}`))
+    detail.add_child(label("pawmi-row-conn", `· ${row.seen}`))
   }
   text.add_child(name)
   text.add_child(detail)
 
-  const value = new St.BoxLayout({ style_class: "sid-battery-row-value", ...center })
+  const value = new St.BoxLayout({ style_class: "pawmi-row-value", ...center })
   const glyph = GLYPH[row.state]
   if (glyph) {
     const glyphIcon = makeIcon(glyph[0], glyph[1], 12)
     glyphIcon.set(center)
     value.add_child(glyphIcon)
   }
-  value.add_child(label("sid-battery-row-value-text", row.value))
+  value.add_child(label("pawmi-row-value-text", row.value))
 
   head.add_child(tile)
   head.add_child(text)
   head.add_child(value)
 
   // The track stays in every state so the row height never changes; cable and unknown have no fill.
-  const track = new St.Widget({ style_class: "sid-battery-track", clip_to_allocation: true })
+  const track = new St.Widget({ style_class: "pawmi-track", clip_to_allocation: true })
   track.set_width(TRACK_WIDTH)
   if (row.state !== "cable" && row.state !== "unknown") {
-    const fill = new St.Widget({ style_class: "sid-battery-fill" })
+    const fill = new St.Widget({ style_class: "pawmi-fill" })
     fill.set_width(Math.round((row.fill / 100) * TRACK_WIDTH))
     track.add_child(fill)
   }
@@ -78,15 +78,15 @@ const rowActor = (row: Row): St.BoxLayout => {
 // Doop frame 1.1: header, section label, scrolling rows, footer with the summary. Rows are rebuilt only while
 // the popover is open and only when a row changed; a 30 s tick keeps "visto há" current.
 export class Popover {
-  readonly actor = new St.BoxLayout({ vertical: true, style_class: "sid-battery-popover" })
+  readonly actor = new St.BoxLayout({ vertical: true, style_class: "pawmi-popover" })
   private scroll = new St.ScrollView({
-    style_class: "sid-battery-scroll",
+    style_class: "pawmi-scroll",
     hscrollbar_policy: St.PolicyType.NEVER,
     vscrollbar_policy: St.PolicyType.AUTOMATIC,
     overlay_scrollbars: true,
   })
   private body = new St.BoxLayout({ vertical: true })
-  private footer = label("sid-battery-footer")
+  private footer = label("pawmi-footer")
   private list: Device[] = []
   private open = false
   private tickId = 0
@@ -96,8 +96,8 @@ export class Popover {
   constructor() {
     this.scroll.add_child(this.body)
     this.footer.y_align = Clutter.ActorAlign.CENTER
-    this.actor.add_child(label("sid-battery-header", "sid-battery"))
-    this.actor.add_child(label("sid-battery-section", "periféricos"))
+    this.actor.add_child(label("pawmi-header", "pawmi"))
+    this.actor.add_child(label("pawmi-section", "periféricos"))
     this.actor.add_child(this.scroll)
     this.actor.add_child(this.footer)
   }

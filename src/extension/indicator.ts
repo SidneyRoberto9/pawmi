@@ -36,19 +36,19 @@ const worst = (list: Device[], state: PanelState): string => {
 
 // The top-bar button: one battery glyph coloured by the worst device; hidden when there is no device.
 export class Indicator {
-  readonly button = new PanelMenu.Button(0.5, "sid-battery", false)
+  readonly button = new PanelMenu.Button(0.5, "pawmi", false)
   private popover = new Popover()
   private icon = makeIcon("battery-medium", "ink")
   private openId = 0
 
   constructor() {
-    this.button.add_style_class_name("sid-battery-indicator")
+    this.button.add_style_class_name("pawmi-indicator")
     this.button.add_child(this.icon)
     this.button.accessible_name = NAME
     this.button.visible = false
 
     const menu = this.button.menu as PopupMenu.PopupMenu
-    menu.actor.add_style_class_name("sid-battery-menu")
+    menu.actor.add_style_class_name("pawmi-menu")
     menu.box.add_child(this.popover.actor)
     this.openId = (menu as unknown as OpenStateSource).connect("open-state-changed", (_menu, open) =>
       this.popover.setOpen(open)

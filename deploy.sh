@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 npm run build >/dev/null
-uuid=sid-battery@sidneyroberto9.github.io
+uuid=pawmi@sidneyroberto9.github.io
 dest=.local/share/gnome-shell/extensions/$uuid
 build=build-$(date +%s)
 out=dist/src/extension
@@ -22,6 +22,6 @@ state=$(ssh sid "export LANG=C DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000
 case $state in
 ACTIVE) echo "Recarregada." ;;
 '') echo "Não recarregou: extensão desativada ou sem sessão gráfica." ;;
-*) echo "Extensão em $state: ver 'ssh sid journalctl --user -b | grep -i sid-battery'. Em ERROR o shell ignora novos deploys: corrija e faça logout/login." ;;
+*) echo "Extensão em $state: ver 'ssh sid journalctl --user -b | grep -i pawmi'. Em ERROR o shell ignora novos deploys: corrija e faça logout/login." ;;
 esac
 echo "Mudança em extension.js ou metadata.json ainda pede logout/login."

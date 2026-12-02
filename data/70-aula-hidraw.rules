@@ -1,7 +1,7 @@
 # Lets the logged-in user read and write the hidraw nodes of Compx 2.4 GHz receivers (USB vendor 3554),
-# used by AULA keyboards, so sid-battery can ask for the keyboard battery. Must sort before 73-seat-late.rules (uaccess).
+# used by AULA keyboards, so pawmi can ask for the keyboard battery. Must sort before 73-seat-late.rules (uaccess).
 # The boot-keyboard interface (bInterfaceProtocol 01) carries every keystroke and is never needed, so it stays root-only.
-# Accepted residual risk: the vendor interface sid-battery uses also declares an NKRO keyboard report (0x04),
+# Accepted residual risk: the vendor interface pawmi uses also declares an NKRO keyboard report (0x04),
 # so a process running as the logged-in user could still read keys sent through that report.
 # Install on sid: sudo install -m644 70-aula-hidraw.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger -s hidraw
 SUBSYSTEM!="hidraw", GOTO="aula_end"

@@ -5,8 +5,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 cd "$here/../.."
 rm -rf dist
 npm run build >/dev/null
-H=.cache/sid-battery-headless
-ext=$H/data/gnome-shell/extensions/sid-battery@sidneyroberto9.github.io
+H=.cache/pawmi-headless
+ext=$H/data/gnome-shell/extensions/pawmi@sidneyroberto9.github.io
 out=dist/src/extension
 code=$(cd dist/src && ls core/*.js extension/*.js | grep -v -e '^extension/extension.js$' -e '^extension/probe.js$')
 ssh sid "rm -rf $ext && mkdir -p $ext/build-1"

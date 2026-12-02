@@ -1,7 +1,7 @@
 {
-  "uuid": "sid-battery@sidneyroberto9.github.io",
-  "name": "Sid Battery",
-  "description": "Battery level of wireless mice, keyboards, headsets and speakers in one top-bar icon.",
+  "uuid": "pawmi@sidneyroberto9.github.io",
+  "name": "Pawmi",
+  "description": "Pawmi: battery level of wireless mice, keyboards, headsets and speakers in one top-bar icon.",
   "shell-version": ["46"],
-  "url": "https://github.com/SidneyRoberto9/sid-battery"
+  "url": "https://github.com/SidneyRoberto9/pawmi"
 }

@@ -1,14 +1,14 @@
 #!/bin/sh
 # Roda no sid (enviado por measure.sh): GNOME Shell 46 headless isolado, mede RSS, CPU, fds e trocas de contexto.
-# Uso: sh measure-sid.sh A|B|C   (A = sid-battery desligada; B = ligada + popover + ciclos; C = só popover + bench)
-H=$HOME/.cache/sid-battery-headless
+# Uso: sh measure-sid.sh A|B|C   (A = pawmi desligada; B = ligada + popover + ciclos; C = só popover + bench)
+H=$HOME/.cache/pawmi-headless
 MODE=${1:-B}
 if [ -z "$IN_DBUS" ]; then
     rm -rf "$H/run" "$H/config"; mkdir -p "$H/run" "$H/config" "$H/cache"; chmod 700 "$H/run"
     export XDG_DATA_HOME=$H/data XDG_CONFIG_HOME=$H/config XDG_RUNTIME_DIR=$H/run XDG_CACHE_HOME=$H/cache IN_DBUS=1
     exec dbus-run-session -- sh "$0" "$MODE"
 fi
-U=sid-battery@sidneyroberto9.github.io
+U=pawmi@sidneyroberto9.github.io
 IDLE=${IDLE:-300}
 gsettings set org.gnome.shell disable-user-extensions false
 if [ "$MODE" = A ]; then
@@ -24,7 +24,7 @@ ev() { gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shel
 P="const U='$U'; const GLib = imports.gi.GLib; const e = Main.extensionManager.lookup(U); const impl = e?.stateObj?.impl;
 const pop = impl?.indicator?.popover;
 const walk = (a, f) => { let n = f(a) ? 1 : 0; for (const c of a.get_children()) n += walk(c, f); return n };
-const ours = () => walk(global.stage, (a) => String(a.style_class ?? '').includes('sid-battery'));
+const ours = () => walk(global.stage, (a) => String(a.style_class ?? '').includes('pawmi'));
 const all = () => walk(global.stage, () => true);"
 sample() {
     rss=$(awk '/^VmRSS/{print $2}' /proc/$pid/status)
@@ -82,4 +82,4 @@ if [ "$MODE" = B ]; then
     sample after_cycles
 fi
 kill $pid; wait $pid 2>/dev/null
-echo "# log:"; grep -E "JS ERROR|JS WARNING|sid-battery" "$XDG_RUNTIME_DIR/shell.log" | head -20
+echo "# log:"; grep -E "JS ERROR|JS WARNING|pawmi" "$XDG_RUNTIME_DIR/shell.log" | head -20

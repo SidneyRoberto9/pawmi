@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Installs sid-battery for the current user. No root needed, except for the optional udev rules
+# Installs pawmi for the current user. No root needed, except for the optional udev rules
 # (see --udev). Safe to run again: it replaces what an earlier run installed. Undo with ./uninstall.sh.
 #
 #   ./install.sh          build and install the extension, print the udev commands
 #   ./install.sh --udev   also install the udev rules into /etc/udev/rules.d (asks sudo for the password)
 set -euo pipefail
 
-UUID="sid-battery@sidneyroberto9.github.io"
-OLD_UUID="sid-battery@sid.local"
+UUID="pawmi@sidneyroberto9.github.io"
+OLD_UUIDS=(sid-battery@sid.local sid-battery@sidneyroberto9.github.io)
 RULES=(70-rapoo-hidraw.rules 70-aula-hidraw.rules)
 RULES_DIR="/etc/udev/rules.d"
 
@@ -79,7 +79,7 @@ else
 fi
 
 if ((${#problems[@]} > 0)); then
-  printf 'error: sid-battery cannot be installed yet:\n' >&2
+  printf 'error: pawmi cannot be installed yet:\n' >&2
   printf '  - %s\n' "${problems[@]}" >&2
   exit 1
 fi
@@ -90,7 +90,7 @@ fi
 
 # ---- build ------------------------------------------------------------------------------------
 
-[[ -d src ]] || die "src/ not found. Run this script from a checkout of sid-battery."
+[[ -d src ]] || die "src/ not found. Run this script from a checkout of pawmi."
 
 if [[ ! -d node_modules ]]; then
   say "Installing the build dependencies (npm ci)"
@@ -114,13 +114,15 @@ if command -v gnome-extensions >/dev/null 2>&1; then
   has_ext_cmd=1
 fi
 
-if [[ -d $EXT_BASE/$OLD_UUID ]]; then
-  say "Removing the old $OLD_UUID extension"
-  if ((has_ext_cmd)) && ! gnome-extensions disable "$OLD_UUID" 2>/dev/null; then
-    warn "Could not disable $OLD_UUID (GNOME Shell may not have loaded it). Continuing."
+for old in "${OLD_UUIDS[@]}"; do
+  if [[ -d $EXT_BASE/$old ]]; then
+    say "Removing the old $old extension"
+    if ((has_ext_cmd)) && ! gnome-extensions disable "$old" 2>/dev/null; then
+      warn "Could not disable $old (GNOME Shell may not have loaded it). Continuing."
+    fi
+    rm -rf "${EXT_BASE:?}/$old"
   fi
-  rm -rf "${EXT_BASE:?}/$OLD_UUID"
-fi
+done
 
 say "Installing the GNOME Shell extension to $EXT_DIR"
 extension_was_installed=0

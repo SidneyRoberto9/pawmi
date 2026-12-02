@@ -3,10 +3,10 @@
 // disable + enable já roda o código novo (ver deploy.sh).
 import Gio from "gi://Gio"
 import { Extension } from "resource:///org/gnome/shell/extensions/extension.js"
-import type SidBattery from "./main.js"
+import type Pawmi from "./main.js"
 
 export default class Loader extends Extension {
-  private impl: SidBattery | null = null
+  private impl: Pawmi | null = null
   private loading: object | null = null
 
   async enable(): Promise<void> {
@@ -22,13 +22,13 @@ export default class Loader extends Extension {
       .sort()
       .pop()
     if (!build) {
-      throw new Error("sid-battery: nenhuma pasta build-* instalada")
+      throw new Error("pawmi: nenhuma pasta build-* instalada")
     }
     // Um disable durante o import invalida o token: o código que chega atrasado não liga nada.
     const token = {}
     this.loading = token
     const uri = this.dir.get_child(build).get_child("extension").get_child("main.js").get_uri()
-    const { default: Impl } = (await import(uri)) as { default: typeof SidBattery }
+    const { default: Impl } = (await import(uri)) as { default: typeof Pawmi }
     if (this.loading !== token) {
       return
     }

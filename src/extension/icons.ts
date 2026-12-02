@@ -74,6 +74,6 @@ export const gicon = (name: IconName, tone: Tone): Gio.Icon => {
 }
 
 export const makeIcon = (name: IconName, tone: Tone, size = 16): St.Icon =>
-  new St.Icon({ gicon: gicon(name, tone), icon_size: size, style_class: "sid-battery-icon" })
+  new St.Icon({ gicon: gicon(name, tone), icon_size: size, style_class: "pawmi-icon" })
 
 export const clearIconCache = (): void => cache.clear()

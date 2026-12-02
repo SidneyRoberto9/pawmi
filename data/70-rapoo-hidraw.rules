@@ -1,4 +1,4 @@
 # Lets the logged-in user read the hidraw nodes of Rapoo receivers (USB vendor 24ae),
-# so sid-battery can show the mouse battery. Must sort before 73-seat-late.rules (uaccess).
+# so pawmi can show the mouse battery. Must sort before 73-seat-late.rules (uaccess).
 # Install on sid: sudo install -m644 70-rapoo-hidraw.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger -s hidraw
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="24ae", TAG+="uaccess"
